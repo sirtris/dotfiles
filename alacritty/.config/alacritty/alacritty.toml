@@ -1,6 +1,5 @@
-import = [
-  "~/.config/alacritty/themes/themes/tokyo-night.toml"
-]
+# Read by alacritty >= 0.13. Older versions (e.g. 0.12 from apt) read alacritty.yml instead,
+# so keep both files in sync.
 
 live_config_reload = true
 
