@@ -199,3 +199,10 @@ function e() {
   # Connect to a daemon named after the tmux session, starting it if necessary
   uv run --dev emacsclient --socket-name="$session_name" -a "" -nw "$@"
 }
+
+# opencode
+export PATH=/home/tristan/.opencode/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/tristan/.local/bin:$PATH"
