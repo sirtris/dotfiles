@@ -10,6 +10,7 @@ stow package that mirrors the layout of `$HOME`:
 | `kitty`     | `~/.config/kitty/`          |
 | `tmux`      | `~/.config/tmux/`           |
 | `alacritty` | `~/.config/alacritty/`      |
+| `herdr`     | `~/.config/herdr/config.toml` |
 
 ## Setup on a new machine
 
@@ -51,6 +52,8 @@ unzip -o /tmp/JetBrainsMono.zip -d ~/.local/share/fonts/JetBrainsMono
 fc-cache -f
 ```
 
+Also install [herdr](https://herdr.dev) if you use it.
+
 Also used if present: [yazi](https://yazi-rs.github.io/docs/installation) (`y` function).
 The `.zshrc` also adds conda, nvm, pixi, jbang, opencode and CUDA to `PATH`, but only
 matters if you install them. A missing tool is skipped, so the shell still starts.
@@ -70,7 +73,7 @@ Stow refuses to replace real files, so move the defaults out of the way first:
 ```sh
 mv ~/.zshrc ~/.zshrc.bak
 cd ~/dotfiles
-stow zsh p10k kitty tmux alacritty
+stow zsh p10k kitty tmux alacritty herdr
 ```
 
 Leave out any package you don't want. If stow reports another conflict, move that file
@@ -79,6 +82,19 @@ away too and run the command again.
 ### 5. tmux plugins
 
 Start `tmux` and press `Ctrl+Space` then `I` to install the plugins.
+
+### 6. herdr agent integrations
+
+herdr installs its own hooks into each coding agent's config. They are not part of this
+repo, so reinstall them for the agents you use:
+
+```sh
+herdr integration install claude
+herdr integration install opencode
+herdr integration install antigravity-cli
+```
+
+`herdr integration status` lists every supported agent.
 
 ## Day to day
 
@@ -93,6 +109,11 @@ Start `tmux` and press `Ctrl+Space` then `I` to install the plugins.
   newer (check with `alacritty --version`). Keep both in sync.
 - `SSH_AUTH_SOCK` points at the Bitwarden desktop app's SSH agent only while that agent
   is running. Otherwise the system SSH agent and `~/.ssh` keys are used.
+- herdr keeps logs, sockets and sessions in `~/.config/herdr` next to its config. The
+  package's `.gitignore` keeps everything except `config.toml` out of git. If you change
+  settings in herdr's settings screen, check that `ls -l ~/.config/herdr/config.toml`
+  still shows a link (`->`). If herdr replaced it with a plain file, move that file to
+  `~/dotfiles/herdr/.config/herdr/config.toml` and run `stow herdr` again.
 
 ## In-depth tutorial
 

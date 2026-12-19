@@ -1,0 +1,5 @@
+# herdr keeps logs, sockets and session state next to its config.
+# Only the config itself is tracked.
+*
+!.gitignore
+!config.toml
