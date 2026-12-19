@@ -72,6 +72,7 @@ Stow refuses to replace real files, so move the defaults out of the way first:
 
 ```sh
 mv ~/.zshrc ~/.zshrc.bak
+mkdir -p ~/.config   # otherwise stow may link all of ~/.config into one package
 cd ~/dotfiles
 stow zsh p10k kitty tmux alacritty herdr
 ```
