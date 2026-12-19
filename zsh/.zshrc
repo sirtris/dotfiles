@@ -82,7 +82,7 @@ ZSH_THEME="robbyrussell"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git direnv tmux)
 
-source $ZSH/oh-my-zsh.sh
+[[ -f $ZSH/oh-my-zsh.sh ]] && source $ZSH/oh-my-zsh.sh
 
 # User configuration
 
@@ -112,7 +112,7 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-source ~/powerlevel10k/powerlevel10k.zsh-theme
+[[ -f ~/powerlevel10k/powerlevel10k.zsh-theme ]] && source ~/powerlevel10k/powerlevel10k.zsh-theme
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -146,8 +146,8 @@ export XDG_CACHE_HOME=$HOME/.cache
 # fzf (fuzzy finder)
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-# bat
-alias bat='batcat'
+# bat (Debian/Ubuntu install it as batcat)
+(( $+commands[batcat] )) && alias bat='batcat'
 
 
 # yazi
@@ -163,8 +163,11 @@ function y() {
 # npm
 export PATH="$HOME/.npm-global/bin:$PATH"
 
-. "$HOME/.local/share/../bin/env"
-export PATH="/home/tristan/.pixi/bin:$PATH"
+# uv
+[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
+
+# pixi
+export PATH="$HOME/.pixi/bin:$PATH"
 
 
 # pixi autocompletion
@@ -173,16 +176,16 @@ export PATH="/home/tristan/.pixi/bin:$PATH"
 # make rm interactive -> use trash instead
 alias rm='rm -i'
 
-# bitwarden
-export SSH_AUTH_SOCK=/home/tristan/.bitwarden-ssh-agent.sock
+# bitwarden SSH agent: only used while the desktop app's agent is running
+[[ -S "$HOME/.bitwarden-ssh-agent.sock" ]] && export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
 
 # Add JBang to environment
 alias j!=jbang
 export PATH="$HOME/.jbang/bin:$PATH"
 
-. "$HOME/.atuin/bin/env"
-
-eval "$(atuin init zsh)"
+# atuin
+[[ -f "$HOME/.atuin/bin/env" ]] && . "$HOME/.atuin/bin/env"
+(( $+commands[atuin] )) && eval "$(atuin init zsh)"
 
 
 # change default editor
@@ -201,8 +204,8 @@ function e() {
 }
 
 # opencode
-export PATH=/home/tristan/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 
 
 # Added by Antigravity CLI installer
-export PATH="/home/tristan/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
